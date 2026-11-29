@@ -7,7 +7,8 @@ export default defineComponent({
     format: { type: String, default: 'YYYY/MM/DD HH:mm:ss' },
   },
   setup(props, { emit }) {
-    const date = useDateFormat(props.value, props.format);
+    // 传 getter 保持响应式，避免组件复用时时间停留在首次挂载值
+    const date = useDateFormat(() => props.value, () => props.format);
     return () => date.value;
   },
 });
